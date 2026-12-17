@@ -1,0 +1,12 @@
+{
+  "name": "treino-seguro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador para treinar o reconhecimento de golpes digitais",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
