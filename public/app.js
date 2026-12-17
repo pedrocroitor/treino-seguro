@@ -643,6 +643,20 @@
     render({ top: true });
   }
 
+  // Retoma o treino em andamento; se o nome foi trocado na tela inicial, o treino passa a usar o novo.
+  function continuar() {
+    var antigo = S.session.participante;
+    var nome = S.name.trim() || antigo;
+    S.name = nome;
+    S.view = "cenario";
+    if (!S.answered) S.shownAt = Date.now();
+    if (nome !== antigo) {
+      S.session.participante = nome;
+      logEv("Nome alterado", antigo + " → " + nome);
+    }
+    render({ top: true });
+  }
+
   function pick(i) {
     if (S.answered || S.sel === i) return;
     if (S.sel !== null) S.changes++;
@@ -781,7 +795,7 @@
     else if (a === "hint") dica();
     else if (a === "listen") ouvir();
     else if (a === "next") proxima();
-    else if (a === "continue") { S.view = "cenario"; if (!S.answered) S.shownAt = Date.now(); render({ top: true }); }
+    else if (a === "continue") continuar();
     else if (a === "restart") { S.view = "inicio"; render({ top: true }); }
     else if (a === "home") {
       stopSpeech();
